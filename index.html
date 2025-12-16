@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>AI Agentic Drug Analysis — Professional UI</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --color-primary: #1e3a5a;
+            --color-accent: #e06c75;
+            --color-background: #fcfcfc;
+            --color-card-bg: #ffffff;
+            --color-text: #2c3e50;
+            --color-text-light: #7f8c8d;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-background);
+            padding: 60px 20px;
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .title {
+            font-family: 'Lora', serif;
+            font-size: 44px;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin: 0;
+        }
+
+        .subtitle {
+            font-size: 17px;
+            margin-top: 8px;
+            color: var(--color-text-light);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--color-card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 30px rgba(44, 62, 80, 0.08);
+            border: 1px solid #e1e8ed;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 15px;
+            align-items: flex-end;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 8px;
+            border: 1px solid #c8d6e5;
+            font-size: 16px;
+            margin-top: 8px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+
+        button {
+            padding: 14px 28px;
+            background-color: var(--color-primary);
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        #downloadBtn, #downloadBtn2 {
+            display: none;
+            background-color: var(--color-accent);
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background-color: #2c4a6b;
+        }
+
+        .progress {
+            height: 10px;
+            background: #ecf0f1;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress div {
+            height: 100%;
+            background-color: var(--color-accent);
+            width: 0%;
+            transition: width 0.4s ease-out;
+        }
+
+        .agents {
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .agent {
+            background: #f7f9fb;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            border: 1px solid #dce4ee;
+        }
+
+        pre {
+            background: #232f3e;
+            color: #d7e0f2;
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 14px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <header class="header">
+            <h1 class="title">AI Faceless Agent Workflow</h1>
+            <p class="subtitle">Autonomous Drug Intelligence • Multi-Agent Pipeline</p>
+        </header>
+
+        <!-- Input Card -->
+        <div class="card input-card">
+            <div class="input-group">
+                <div style="flex-grow:1;">
+                    <label style="font-weight:600;">Molecule / Drug Name</label>
+                    <input id="name" placeholder="e.g. Molecule-47, Cetirizine" />
+                </div>
+                <button id="startBtn">Start Analysis</button>
+            </div>
+        </div>
+
+        <!-- Job Progress -->
+        <div id="jobCard" class="card" style="display:none;">
+            <div style="font-weight:600;">Progress: <span id="percent">0%</span></div>
+            <div class="progress"><div id="progressBar"></div></div>
+
+            <div class="agents" id="agentList"></div>
+
+            <button id="downloadBtn">Download JSON Output</button>
+        </div>
+
+        <!-- Final Results -->
+        <div id="resultsArea" class="card results-section" style="display:none;">
+            <h3>Analysis Results</h3>
+            <pre id="resultsBox"></pre>
+            <button id="downloadBtn2">Download Output</button>
+        </div>
+    </div>
+
+    <script src="/static/main.js"></script>
+</body>
+
+</html>
